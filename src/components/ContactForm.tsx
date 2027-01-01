@@ -9,7 +9,7 @@ type FieldErrors = Partial<Record<FieldName, string>>;
 type Status = "idle" | "sending" | "success" | "error";
 
 const INPUT_CLASS =
-  "w-full rounded-xl border border-line bg-background/60 px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-subtle focus:border-accent/60 focus:ring-2 focus:ring-accent/15";
+  "w-full min-w-0 rounded-xl border border-line bg-background/60 px-4 py-3 text-base text-foreground outline-none transition-colors placeholder:text-subtle focus:border-accent/60 focus:ring-2 focus:ring-accent/15 sm:text-sm";
 
 const LABEL_CLASS =
   "mb-1.5 block font-mono text-[11px] uppercase tracking-[0.16em] text-subtle";
@@ -108,7 +108,7 @@ export default function ContactForm() {
       <div
         role="status"
         aria-live="polite"
-        className="glow-ring glow-ring-subtle flex h-full min-h-[360px] flex-col items-center justify-center rounded-3xl border border-line bg-surface/70 p-8 text-center backdrop-blur"
+        className="glow-ring glow-ring-subtle flex h-full min-h-[280px] flex-col items-center justify-center rounded-2xl border border-line bg-surface/70 p-5 text-center backdrop-blur sm:min-h-[360px] sm:rounded-3xl sm:p-8"
       >
         <span className="grid h-12 w-12 place-items-center rounded-full bg-accent text-accent-contrast">
           <CheckIcon className="h-6 w-6" />
@@ -125,7 +125,7 @@ export default function ContactForm() {
               just press send. If nothing opened, email me directly at{" "}
               <a
                 href={`mailto:${profile.email}`}
-                className="font-medium text-accent underline-offset-4 hover:underline"
+                className="break-all font-medium text-accent underline-offset-4 hover:underline"
               >
                 {profile.email}
               </a>
@@ -136,10 +136,10 @@ export default function ContactForm() {
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-line-strong hover:bg-card-hover"
+          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-line-strong hover:bg-card-hover sm:w-auto sm:py-2"
         >
           Send another message
-          <ArrowRightIcon className="h-4 w-4" />
+          <ArrowRightIcon className="h-4 w-4 shrink-0" />
         </button>
       </div>
     );
@@ -149,10 +149,10 @@ export default function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="glow-ring glow-ring-subtle rounded-3xl border border-line bg-surface/70 p-6 text-left shadow-[0_20px_60px_-30px_rgba(0,0,0,0.6)] backdrop-blur sm:p-7"
+      className="glow-ring glow-ring-subtle w-full min-w-0 rounded-2xl border border-line bg-surface/70 p-5 text-left shadow-[0_20px_60px_-30px_rgba(0,0,0,0.6)] backdrop-blur sm:rounded-3xl sm:p-7"
     >
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+        <div className="min-w-0">
           <label htmlFor="contact-name" className={LABEL_CLASS}>
             Name
           </label>
@@ -174,7 +174,7 @@ export default function ContactForm() {
           ) : null}
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label htmlFor="contact-email" className={LABEL_CLASS}>
             Email
           </label>
@@ -197,7 +197,7 @@ export default function ContactForm() {
         </div>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-4 sm:mt-5">
         <label htmlFor="contact-subject" className={LABEL_CLASS}>
           Subject <span className="normal-case tracking-normal">(optional)</span>
         </label>
@@ -210,19 +210,19 @@ export default function ContactForm() {
         />
       </div>
 
-      <div className="mt-5">
+      <div className="mt-4 sm:mt-5">
         <label htmlFor="contact-message" className={LABEL_CLASS}>
           Message
         </label>
         <textarea
           id="contact-message"
           name="message"
-          rows={5}
+          rows={4}
           placeholder="Tell me about your project or the role you're hiring for — timeline, goals and anything you've already prepared…"
           onChange={() => clearError("message")}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
-          className={`${INPUT_CLASS} resize-y ${errors.message ? "border-red-400/60" : ""}`}
+          className={`${INPUT_CLASS} min-h-[120px] resize-y sm:min-h-[140px] ${errors.message ? "border-red-400/60" : ""}`}
         />
         {errors.message ? (
           <p id="contact-message-error" className="mt-1.5 text-xs text-red-400">
@@ -234,11 +234,11 @@ export default function ContactForm() {
       {status === "error" ? (
         <p
           role="alert"
-          className="mt-4 rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-300"
+          className="mt-4 break-words rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-300"
         >
           Something went wrong while sending your message. Please try again, or
           email me directly at{" "}
-          <a href={`mailto:${profile.email}`} className="underline">
+          <a href={`mailto:${profile.email}`} className="break-all underline">
             {profile.email}
           </a>
           .
@@ -248,10 +248,10 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-contrast transition-transform hover:scale-[1.015] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        className="group mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-contrast transition-transform hover:scale-[1.015] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:mt-6 sm:w-auto"
       >
         {status === "sending" ? "Sending…" : "Send message"}
-        <SendIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <SendIcon className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </button>
     </form>
   );
